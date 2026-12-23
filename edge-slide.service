@@ -1,0 +1,10 @@
+[Unit]
+Description=Touchpad edge volume control
+
+[Service]
+ExecStart=/usr/bin/python %h/edge-slide/edge.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

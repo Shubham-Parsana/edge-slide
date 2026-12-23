@@ -6,7 +6,10 @@ SPEED = 1.0      # 1.0 = full touchpad height covers 0-100%
 SMOOTH = 0.5     # lower is smoother but slower (0.1 to 1.0)
 SINK = "@DEFAULT_AUDIO_SINK@"
 
-pad = evdev.InputDevice("/dev/input/event13")
+devices = (evdev.InputDevice(p) for p in evdev.list_devices())
+pad = next((d for d in devices if "Touchpad" in d.name), None)
+if pad is None:
+    raise SystemExit("Touchpad not found")
 xi, yi = pad.absinfo(e.ABS_X), pad.absinfo(e.ABS_Y)
 edge = xi.max - (xi.max - xi.min) * 0.08
 height = yi.max - yi.min
